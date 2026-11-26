@@ -1,0 +1,19 @@
+# Who belongs to which team.
+#
+# Imported at startup when the User and Team tables are empty, so that the dashboard shows owners
+# on a clone-and-run without anybody having to upload anything. It goes through the same importer
+# as an upload, so this file is also the documentation of the format: email, name, team.
+#
+# Two people who approve pull requests in the mock organisation are deliberately left out of this
+# file — chloe.dubois and jonas.berg — so that approvers the mapping does not know are visible on
+# the page rather than only in a test. An estate where every approver resolves is not an estate
+# anybody has.
+email,name,team
+ana.silva@example-bank.test,Ana Silva,Payments Platform
+ben.okafor@example-bank.test,Ben Okafor,Payments Platform
+dirk.visser@example-bank.test,Dirk Visser,Core Banking
+elena.rossi@example-bank.test,Elena Rossi,Core Banking
+farid.haddad@example-bank.test,Farid Haddad,Core Banking
+gita.patel@example-bank.test,Gita Patel,Platform Engineering
+hans.mueller@example-bank.test,Hans Mueller,Platform Engineering
+iris.jansen@example-bank.test,Iris Jansen,Data Insights

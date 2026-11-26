@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+
+# The SQLite snapshot store is generated on first run.
+*.db
+*.db-shm
+*.db-wal
+
+# A build once wrote output to a literal "bin\\Debug" directory (a Windows path on macOS).
+bin\\Debug/

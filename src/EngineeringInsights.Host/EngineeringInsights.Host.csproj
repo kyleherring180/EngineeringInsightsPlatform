@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EngineeringInsights.Model\EngineeringInsights.Model.csproj" />
+    <ProjectReference Include="..\EngineeringInsights.Contracts\EngineeringInsights.Contracts.csproj" />
+    <ProjectReference Include="..\EngineeringInsights.Proxy\EngineeringInsights.Proxy.csproj" />
+    <ProjectReference Include="..\EngineeringInsights.Data\EngineeringInsights.Data.csproj" />
+    <ProjectReference Include="..\EngineeringInsights.Application\EngineeringInsights.Application.csproj" />
+    <ProjectReference Include="..\EngineeringInsights.Presentation\EngineeringInsights.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The demo mapping, imported on first run. Content rather than embedded, so a reviewer can
+         open it, edit it and restart to see ownership change. -->
+    <Content Include="seed/team-mapping.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.2" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.2.1" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

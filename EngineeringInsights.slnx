@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EngineeringInsights.Application/EngineeringInsights.Application.csproj" />
+    <Project Path="src/EngineeringInsights.Contracts/EngineeringInsights.Contracts.csproj" />
+    <Project Path="src/EngineeringInsights.Data/EngineeringInsights.Data.csproj" />
+    <Project Path="src/EngineeringInsights.Host/EngineeringInsights.Host.csproj" />
+    <Project Path="src/EngineeringInsights.Model/EngineeringInsights.Model.csproj" />
+    <Project Path="src/EngineeringInsights.Presentation/EngineeringInsights.Presentation.csproj" />
+    <Project Path="src/EngineeringInsights.Proxy/EngineeringInsights.Proxy.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EngineeringInsights.Tests/EngineeringInsights.Tests.csproj" />
+  </Folder>
+</Solution>

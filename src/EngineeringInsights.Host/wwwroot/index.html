@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Engineering Insights Platform</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>Engineering Insights Platform</h1>
+    <p class="tagline">Repository inventory, ownership and maintenance status.</p>
+  </div>
+  <button id="sweep" type="button">Sweep now</button>
+</header>
+
+<p id="banner" class="banner" hidden></p>
+
+<section aria-labelledby="provenance-heading">
+  <h2 id="provenance-heading">Where this came from</h2>
+  <dl id="provenance"></dl>
+  <p id="rules" class="note"></p>
+
+  <form id="mapping" class="mapping">
+    <h3>Who belongs to which team</h3>
+    <p class="note">
+      Team membership is imported from a CSV with the columns <code>email, name, team</code>, not
+      read from a directory. Uploading a file updates the people it names and leaves everybody
+      else alone; a file with a bad row is rejected whole.
+    </p>
+    <label class="visually-hidden" for="mapping-file">Mapping CSV</label>
+    <input id="mapping-file" name="file" type="file" accept=".csv,text/csv" required />
+    <button type="submit">Import mapping</button>
+    <p id="mapping-status" class="note" role="status"></p>
+  </form>
+</section>
+
+<section aria-labelledby="summary-heading">
+  <h2 id="summary-heading">The estate</h2>
+  <div id="summary" class="chips" role="group" aria-label="Filter by maintenance status"></div>
+</section>
+
+<section aria-labelledby="table-heading">
+  <h2 id="table-heading">Repositories</h2>
+  <p class="note">
+    Grouped by status and ordered by name, never ranked. Select a row to read the evidence behind
+    its verdicts, and to correct the owner if we have it wrong.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Repository</th>
+          <th scope="col">Project</th>
+          <th scope="col">Status</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Production</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Every status on this page is shown with the evidence that produced it. There is no repository
+    health score: a score gets averaged per team and ranked, and this is meant to be a tool teams
+    use rather than one used on them.
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
