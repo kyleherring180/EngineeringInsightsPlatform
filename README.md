@@ -24,6 +24,14 @@ container. The first run sweeps the mock organisation and creates a local SQLite
 - `/scalar/v1` — the API reference, where every endpoint can be called directly
 - `/health` — liveness, and whether the data is mocked
 
+The API behind it:
+
+- `GET /api/estate` — every repository with its status, owner and the evidence for both
+- `GET /api/repositories/{id}` — one repository, its corrections and what past runs saw
+- `POST /api/repositories/{id}/owner` — correct the inferred owner
+- `GET /api/runs` / `POST /api/runs` — the sweep history, and sweep now
+- `GET /api/team-mapping` / `POST /api/team-mapping` — who is mapped, and upload a new file
+
 ```bash
 dotnet test
 ```
@@ -31,7 +39,8 @@ dotnet test
 ## Mocked data
 
 **Everything runs against mocked Azure DevOps responses by default, and nothing talks to a live
-platform.** The dashboard says so on every page, and `isMockData` is on every API response.
+platform.** The dashboard says so on every page, and `isMockData` sits in the provenance of every
+response that carries a verdict.
 
 The mock is an `HttpMessageHandler`, not a stub of the client interface. That means the real client
 code — URL building, JSON deserialisation and paging — runs in mock mode exactly as it would
@@ -66,7 +75,8 @@ documentation of the format.
 
 - `GET /api/team-mapping` — who is mapped, and which import it came from.
 - `POST /api/team-mapping` — upload a replacement (multipart, field `file`), or use the form on
-  the dashboard. Uploading sweeps again, because ownership is decided at sweep time.
+  the dashboard. Ownership is decided at sweep time, so the dashboard posts to `/api/runs` straight
+  after an upload; an API caller does that themselves to see the new owners.
 
 Three decisions worth knowing:
 
